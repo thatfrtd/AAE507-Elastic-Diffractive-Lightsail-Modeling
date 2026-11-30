@@ -77,24 +77,29 @@ bm = [0, 0, 0, 0;
 
 % Global matrix
 % Element matrix
-Me = zeros((n + 1) ^ 2 + 2 * (n + 1), (n + 1) ^ 2 + 2 * (n + 1));
 % Plates
+Mm= zeros((n + 1) ^ 2, (n + 1) ^ 2);
 for i = 1 : 2 * n ^ 2
     for j = 1 : size(ind3, 2)
         ib1 = min(t(ind3(1, j), i), t(ind3(2, j), i));
         ib2 = max(t(ind3(1, j), i), t(ind3(2, j), i));
-        Me(ib1, ib2) = Me(ib1, ib2) + Mme(j);
+        Mm(ib1, ib2) = Mm(ib1, ib2) + Mme(j);
     end
 end
 
 % Beams
+Mb = zeros((n + 1) ^ 2 + 2 * (n + 1), (n + 1) ^ 2 + 2 * (n + 1));
 for i = 1 : 2 * n
     for j = 1 : size(ind4, 2)
         i1 = min(b(ind4(1, j), i), b(ind4(2, j), i));
         i2 = max(b(ind4(1, j), i), b(ind4(2, j), i));
-        Me(i1, i2) = Me(i1, i2) + Mbe(j);
+        Mb(i1, i2) = Mb(i1, i2) + Mbe(j);
     end
 end
+
+% Combine element matrices
+Me = Mb;
+Me(1 : (n + 1) ^ 2, 1 : (n + 1) ^ 2) = Me(1 : (n + 1) ^ 2, 1 : (n + 1) ^ 2) + Mm;
 
 % Control Vanes
 cf = ref.l / (2 * ref.L_b / n);
@@ -134,6 +139,8 @@ for i = 1 : 4
 end
 
 % Reflect to get full matrix
+Mm = Mm + triu(Mm, 1)';
+
 M = zeros(n ^ 2 + 4 * n + 9, n ^ 2 + 4 * n + 9);
 M(1:6, 1:6) = Mrb;
 M(7:end, 7:end) = Me;

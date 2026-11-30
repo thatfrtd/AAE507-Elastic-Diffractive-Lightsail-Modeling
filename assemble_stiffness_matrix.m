@@ -25,30 +25,37 @@ ind4 = [1, 1, 1, 1, 2, 2, 2, 3, 3, 4;
 
 % Global matrix
 % Element matrix
-Ke = zeros((n + 1) ^ 2 + 2 * (n + 1), (n + 1) ^ 2 + 2 * (n + 1));
+Km = zeros((n + 1) ^ 2, (n + 1) ^ 2);
 % Plates
 for i = 1 : 2 : 2 * n ^ 2
     for j = 1 : size(ind3, 2)
         ib1 = min(t(ind3(1, j), i), t(ind3(2, j), i));
         ib2 = max(t(ind3(1, j), i), t(ind3(2, j), i));
-        Ke(ib1, ib2) = Ke(ib1, ib2) + Kme_bot(j);
+        Km(ib1, ib2) = Km(ib1, ib2) + Kme_bot(j);
 
         it1 = min(t(ind3(1, j), i + 1), t(ind3(2, j), i + 1));
         it2 = max(t(ind3(1, j), i + 1), t(ind3(2, j), i + 1));
-        Ke(it1, it2) = Ke(it1, it2) + Kme_top(j);
+        Km(it1, it2) = Km(it1, it2) + Kme_top(j);
     end
 end
 
 % Beams
+Kb = zeros((n + 1) ^ 2 + 2 * (n + 1), (n + 1) ^ 2 + 2 * (n + 1));
 for i = 1 : 2 * n
     for j = 1 : size(ind4, 2)
         i1 = min(b(ind4(1, j), i), b(ind4(2, j), i));
         i2 = max(b(ind4(1, j), i), b(ind4(2, j), i));
-        Ke(i1, i2) = Ke(i1, i2) + Kbe(j);
+        Kb(i1, i2) = Kb(i1, i2) + Kbe(j);
     end
 end
 
+% Combine elements
+Ke = Kb;
+Ke(1 : (n + 1) ^ 2, 1 : (n + 1) ^ 2) = Ke(1 : (n + 1) ^ 2, 1 : (n + 1) ^ 2) + Km;
+
 % Reflect to get full matrix
+Km = Km + triu(Km, 1)';
+
 Ke = Ke + triu(Ke, 1)';
 K = zeros(n ^ 2 + 4 * n + 9, n ^ 2 + 4 * n + 9);
 K(7:end, 7:end) = Ke;
