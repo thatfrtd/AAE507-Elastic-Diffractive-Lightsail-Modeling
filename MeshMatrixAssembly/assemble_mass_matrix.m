@@ -13,7 +13,8 @@ b = mesh.b;
 % Ingredients
 % All mass matrices are flattened to only contain upper diagonal
 % elements (since they are symmetric matrices)
-mme = ref.sigma_m * ref.t_m * (ref.L / n) ^ 2 / 2;
+ame = (ref.L / n) ^ 2 / 2;
+mme = ref.sigma_m * ref.t_m * ame;
 Mme = mme / 12 * [2, 1, 1, 2, 1, 2];
 ind3 = [1, 1, 1, 2, 2, 3;
         1, 2, 3, 2, 3, 3];
