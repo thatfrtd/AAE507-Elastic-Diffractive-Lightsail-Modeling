@@ -1,4 +1,4 @@
-function [K] = assemble_stiffness_matrix(n, mesh, ref)
+function [K, Km] = assemble_stiffness_matrix(n, mesh, ref)
 %ASSEMBLE_STIFFNESS_MATRIX Summary of this function goes here
 %   Detailed explanation goes here
 arguments
@@ -18,8 +18,7 @@ ind3 = [1, 1, 1, 2, 2, 3;
         1, 2, 3, 2, 3, 3];
 
 Lbe = ref.L_b / n;
-mbe = ref.sigma_b * Lbe * pi * (ref.r_b ^ 2 - (ref.r_b - ref.t_b) ^ 2);
-Ibe = 1 / 2 * mbe * (ref.r_b ^ 2 + (ref.r_b - ref.t_b) ^ 2); % Moment of inertia of hollow rod
+Ibe = 1 / 64 * pi * ((ref.r_b * 2) ^ 4 - ((ref.r_b - ref.t_b) * 2) ^ 4); % [m4] Area moment of inertia of hollow rod
 Kbe = ref.E_b * Ibe / Lbe ^ 3 * [12, 6 * Lbe, -12, 6 * Lbe, 4 * Lbe ^ 2, -6 * Lbe, 2 * Lbe ^ 2, 12, -6 * Lbe, 4 * Lbe ^ 2];
 ind4 = [1, 1, 1, 1, 2, 2, 2, 3, 3, 4;
         1, 2, 3, 4, 2, 3, 4, 3, 4, 4];
