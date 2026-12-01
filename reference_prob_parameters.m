@@ -18,7 +18,7 @@ ref.T = 0.0172; % [N / m] Sail surface tension
 
 ref.r_c = [-1, 1, 1, -1;
            -1, 1, -1, 1;
-           0, 0, 0, 0] * ref.L;
+           0, 0, 0, 0] * ref.L / 2;
 
 ref.S_0 = 1368; % [N / m2] Solar radiation flux
 ref.r_0 = 1.496e11; % [m] Reference solar distance (1 AU) 

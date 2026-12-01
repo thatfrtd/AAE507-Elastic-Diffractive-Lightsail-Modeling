@@ -15,9 +15,9 @@ nn = n + 1;
 p = [reshape(px', [], 1), reshape(py', [], 1)]' / n * L - [L / 2; L / 2];
 
 t = [];
-tr1 = [     1,      1,      3,      3; 
-       nn + 2, nn + 1,      2, nn + 2; 
-            2, nn + 2, nn + 2, nn + 3];
+tr1 = [nn + 2,      1,      3, nn + 2; 
+            2, nn + 1,      2, nn + 3; 
+            1, nn + 2, nn + 2,      3];
 tr2 = [tr1(:, 3:4) + nn - 1, tr1(:, 1:2) + nn + 1];
 for i = 1 : (n / 2)
     nn1 = 2 * (i - 1) * nn;
