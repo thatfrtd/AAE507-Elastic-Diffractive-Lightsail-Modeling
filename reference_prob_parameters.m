@@ -27,7 +27,7 @@ ref.r_0 = 1.496e11; % [m] Reference solar distance (1 AU)
 ref.n_w_bc_dof_elim = 1;
 ref.n_phi_bc_dof_elim = 2;
 
-ref.nx = 2 * (6 + (n + 1) ^ 2 + 2 * (n + 1));
+ref.nx = @(n) 2 * (6 + (n + 1) ^ 2 + 2 * (n + 1));
 ref.nu = 8;
 
 save reference_prob_data ref
