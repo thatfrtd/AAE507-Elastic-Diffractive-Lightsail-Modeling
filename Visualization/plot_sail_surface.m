@@ -23,6 +23,6 @@ xlabel("X [m]")
 ylabel("Y [m]")
 zlabel("Z [m]")
 title(options.title)
-subtitle(sprintf("Sail Deformation Magnified %.gX", options.scaler))
+subtitle(sprintf("n = %.2g, Sail Deformation Magnified %.gX", n, options.scaler))
 
 end
