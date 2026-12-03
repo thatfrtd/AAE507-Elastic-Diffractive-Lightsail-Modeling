@@ -16,7 +16,7 @@ w_full((1 : (n + 1) ^ 2) ~= n ^ 2 / 2 + n + 1) = w(1 : ((n + 1) ^ 2 - 1));
 Vmat = reshape(w_full, n + 1, n + 1);
 Z = Vmat * options.scaler;
 figure
-s = mesh(X / max(X, [], "all") * L, Y / max(Y, [], "all") * L, Z, FaceAlpha=options.alpha);
+s = mesh(X / max(X, [], "all") * L / 2, Y / max(Y, [], "all") * L / 2, Z, FaceAlpha=options.alpha);
 s.FaceColor = 'interp';
 axis equal
 xlabel("X [m]")

@@ -36,6 +36,7 @@ MDcal(1:6, :) = MDcal(1:6, :) + Dcons * M(1:6, :);
 MU = [GF; GM; GQ];
 Vdot = M \ (-K * Delta - MDcal * V + MU);
 
+% Vdot(4:6) = 0; % seems to be some issues with angular acceleration...
 % Package
 xdot = [Deltadot; Vdot];
 

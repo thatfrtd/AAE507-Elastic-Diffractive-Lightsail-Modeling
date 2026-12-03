@@ -22,13 +22,12 @@ x_full = zeros(2 * (6 + (n + 1) ^ 2 + 2 * (n + 1)), 1);
 x_full([bc_mask; bc_mask]) = x;
 
 % Extract states
-r = x_full(1:3);
+rho = x_full(1:3);
 theta = x_full(4:6);
 w = x_full(7:(6 + (n + 1) ^ 2 + 2 * (n + 1)));
 
 % Convert
 C = make_R(theta(3), 3) * make_R(theta(1), 1) * make_R(theta(2), 2);
-rho = C * r;
 
 %% Calculate distributed forces
 f_m = zeros(3, 2 * n ^ 2);
