@@ -1,9 +1,10 @@
-function [D] = assemble_damping_matrix(K, M)
+function [D] = assemble_damping_matrix(K, M, zeta)
 %ASSEMBLE_DAMPING_MATRIX Summary of this function goes here
 %   Detailed explanation goes here
 arguments
     K
     M
+    zeta
 end
 
 % Solve eigenvalue problem
@@ -14,6 +15,6 @@ DLow = Dsort(7); % First 6 should be rigid body modes..
 
 % Construct damping matrix
 Lambda = DLow;
-D = 2 * ref.zeta / sqrt(Lambda) * K;
+D = 2 * zeta / sqrt(Lambda) * K;
 
 end

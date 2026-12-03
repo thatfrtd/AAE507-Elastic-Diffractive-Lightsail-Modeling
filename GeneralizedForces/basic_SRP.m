@@ -14,6 +14,6 @@ rho_0 = 1.496e11; % [m] 1 AU
 
 % Force
 rho_mag = vecnorm(rho, 2, 1);
-f = 2 * S_0 / c * (rho_0 / rho_mag) .^ 2 .* A .* dot(rho ./ rho_mag, n_hat, 1) .^ 2 .* n_hat;
+f = 2 * S_0 / c * (rho_0 ./ rho_mag) .^ 2 .* A .* dot(rho ./ rho_mag, n_hat, 1) .^ 2 .* n_hat;
 
 end

@@ -54,10 +54,12 @@ tri_n_3 = zeros(3, size(t, 2));
 tri_n_cons = zeros(3, size(t, 2));
 for i = 1 : size(t, 2)
     tc(:, i) = [(p(:, t(1, i)) + p(:, t(2, i)) + p(:, t(3, i))) / 3; 0];
-    tri_n_1(:, i) = skewm(p(:, t(2, i)) - p(:, t(3, i))) * [0; 0; 1];
-    tri_n_2(:, i) = skewm(-p(:, t(1, i)) + p(:, t(3, i))) * [0; 0; 1];
-    tri_n_3(:, i) = skewm(p(:, t(1, i)) - p(:, t(2, i))) * [0; 0; 1];
-    tri_n_cons(:, i) = -(cross(p(:, t(3, i)), p(:, t(1, i))) + cross(p(:, t(1, i)), p(:, t(2, i))) + cross(p(:, t(2, i)), p(:, t(3, i))));
+    tri_n_1(:, i) = skewm([p(:, t(2, i)) - p(:, t(3, i)); 0]) * [0; 0; 1];
+    tri_n_2(:, i) = skewm([-p(:, t(1, i)) + p(:, t(3, i)); 0]) * [0; 0; 1];
+    tri_n_3(:, i) = skewm([p(:, t(1, i)) - p(:, t(2, i)); 0]) * [0; 0; 1];
+    tri_n_cons(:, i) = -(cross([p(:, t(3, i)); 0], [p(:, t(1, i)); 0]) ...
+                       + cross([p(:, t(1, i)); 0], [p(:, t(2, i)); 0]) ...
+                       + cross([p(:, t(2, i)); 0], [p(:, t(3, i)); 0]));
 end
 
 bc = zeros(3, size(b, 2));

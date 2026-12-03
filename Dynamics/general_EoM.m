@@ -1,9 +1,8 @@
-function [xdot] = general_EoM(x, n, K, M, D, GF, GM, GQ)
+function [xdot] = general_EoM(x, K, M, D, GF, GM, GQ)
 %GENERAL_EOM Summary of this function goes here
 %   Detailed explanation goes here
 arguments
     x
-    n
     K
     M
     D
@@ -11,9 +10,9 @@ arguments
     GM
     GQ
 end
-Delta = x(1 : (6 + (n + 1) ^ 2 + 2 * (n + 1)));
+Delta = x(1 : (numel(x) / 2));
 theta = x(4:6);
-V = x((6 + (n + 1) ^ 2 + 2 * (n + 1) + 1) : end);
+V = x((numel(x) / 2 + 1) : end);
 v = V(1:3);
 omega = V(4:6);
 

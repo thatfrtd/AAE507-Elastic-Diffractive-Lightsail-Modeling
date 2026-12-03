@@ -42,13 +42,13 @@ u_c_psc = [1, 1, 1, 1;
 F = F + sum(f_c, 2);
 for i = 1 : 4
     M = M + skewm(ref.r_c(:, i)) * f_c(:, i);
-    Q(u_c_psi(1, :)) = Q(u_c_psi(1, :)) + f_c(3, i) * u_c_psc(1, :);
-    Q(u_c_psi(2, :)) = Q(u_c_psi(2, :)) + f_c(3, i) * u_c_psc(2, :);
+    Q(u_c_psi(1, :)) = Q(u_c_psi(1, :)) + f_c(3, i) * u_c_psc(1, :)';
+    Q(u_c_psi(2, :)) = Q(u_c_psi(2, :)) + f_c(3, i) * u_c_psc(2, :)';
 end
 
 % Payload
 F = F + f_p;
-M = F + skewm(ref.r_p) * f_p;
+M = M + skewm(ref.r_p) * f_p;
 % No payload influence on Q for this model
 
 end

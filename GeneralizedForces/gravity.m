@@ -8,6 +8,6 @@ arguments
     mu
 end
 
-f = -mu * m ./ vecnorm(rho - rho_0, 2, 1) ^ 3 .* (rho - rho_0);
+f = -mu * m ./ vecnorm(rho - rho_0, 2, 1) .^ 3 .* (rho - rho_0);
 
 end
