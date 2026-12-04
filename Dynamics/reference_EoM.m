@@ -51,8 +51,8 @@ for body = 1 : numel(mu)
 end
 
 % SRP (only on sail surface and control vanes)
-f_m = f_m + basic_SRP(rho_m, n_hat_m, (ref.L / n) ^ 2 / 2);
-f_c = f_c + basic_SRP(rho_c, n_hat_c, ref.l ^ 2);
+f_m = f_m + basic_SRP(rho_m, n_hat_m, (ref.L / n) ^ 2 / 2, ref.S_0, ref.r_0);
+f_c = f_c + basic_SRP(rho_c, n_hat_c, ref.l ^ 2, ref.S_0, ref.r_0);
 
 %% Calculate generalized forces
 [GF, GM, GQ_full] = generalized_forces(n, mesh, ref, f_m, f_b, f_c, f_p);
