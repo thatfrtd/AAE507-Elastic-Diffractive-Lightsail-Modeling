@@ -121,7 +121,7 @@ end
 Mrb = zeros(6, 6);
 Mrb(1:3, 1:3) = m * eye(3);
 Mrb(4:6, 4:6) = J;
-Mrb(1:3, 4:6) = S_tilde;
+Mrb(1:3, 4:6) = -S_tilde;
 
 % Mixed rigid body - elastic terms (DON'T FORGET CONTROL VANE CONTRIBUTION)
 Mrbe = zeros(6, (n + 1) ^ 2 + 2 * (n + 1));
@@ -135,8 +135,8 @@ for i = 1 : 2 * n
 end
 for i = 1 : 4
     Mrbe(3, udot_c_psi(1:2, i)) = Mrbe(3, udot_c_psi(1:2, i)) + ref.m_c * udot_c_psc(1:2, i)';
-    Mrbe(4:6, udot_c_psi(1, i)) = Mrbe(4:6, udot_c_psi(1, i)) + ref.m_c * skewm(ref.r_c) * [0; 0; udot_c_psc(1, i)];
-    Mrbe(4:6, udot_c_psi(2, i)) = Mrbe(4:6, udot_c_psi(2, i)) + ref.m_c * skewm(ref.r_c) * [0; 0; udot_c_psc(2, i)];
+    Mrbe(4:6, udot_c_psi(1, i)) = Mrbe(4:6, udot_c_psi(1, i)) + ref.m_c * skewm(ref.r_c(:, i)) * [0; 0; udot_c_psc(1, i)];
+    Mrbe(4:6, udot_c_psi(2, i)) = Mrbe(4:6, udot_c_psi(2, i)) + ref.m_c * skewm(ref.r_c(:, i)) * [0; 0; udot_c_psc(2, i)];
 end
 
 % Reflect to get full matrix
