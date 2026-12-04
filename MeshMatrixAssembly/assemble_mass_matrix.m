@@ -74,7 +74,7 @@ am = [0, 0, 0;
       1 / 3, 1 / 3, 1 / 3] * mme;
 bm = [0, 0, 0, 0;
       0, 0, 0, 0;
-      1 / 2, 1 / 12, 1 / 2, -1 / 12] * mbe;
+      1 / 2, Lbe / 12, 1 / 2, -Lbe / 12] * mbe;
 
 % Global matrix
 % Element matrix

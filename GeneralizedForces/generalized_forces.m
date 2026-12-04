@@ -15,8 +15,9 @@ F = zeros([3, 1]);
 M = zeros([3, 1]);
 Q = zeros([(n + 1) ^ 2 + 2 * (n + 1), 1]);
 
+Lbe = ref.L_b / n;
 phi = [1 / 3; 1 / 3; 1 / 3];
-psi = [1 / 2; 1 / 12; 1 / 2; -1 / 12];
+psi = [1 / 2; Lbe / 12; 1 / 2; -Lbe / 12];
 
 % Sail surface
 F = F + sum(f_m, 2);
