@@ -28,7 +28,7 @@ Deltadot(7:end) = V(7:end);
 
 % Dynamics
 Dcons = zeros(6, 6);
-Dcons(1:3, 1:3) = skewm(v);
+Dcons(1:3, 1:3) = skewm(omega);
 Dcons(4:6, 1:3) = skewm(v);
 Dcons(4:6, 4:6) = skewm(omega);
 MDcal = D;
@@ -36,7 +36,7 @@ MDcal(1:6, :) = MDcal(1:6, :) + Dcons * M(1:6, :);
 MU = [GF; GM; GQ];
 Vdot = M \ (-K * Delta - MDcal * V + MU);
 
-% Vdot(4:6) = 0; % seems to be some issues with angular acceleration...
+%Vdot(4:6) = 0; % seems to be some issues with angular acceleration at large orientations from sail surface srp...
 % Package
 xdot = [Deltadot; Vdot];
 
