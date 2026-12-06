@@ -8,7 +8,7 @@ arguments
 end
 
 % Create boundary conditions
-bc_mask = boolean(ones((n + 1) ^ 2 + 2 * (n + 1) + 6, 1));
+bc_mask = true((n + 1)^2 + 2*(n + 1) + 6, 1);
 bc_mask(6 + n ^ 2 / 2 + n + 1) = 0; % get rid of rows and columns for this guy - center w = 0
 bc_mask(6 + n / 2 + 1 + (n + 1) ^ 2) = 0; % get rid of rows and columns for this guy - center phi boom 1 = 0
 bc_mask(6 + n + n / 2 + 2 + (n + 1) ^ 2) = 0; % get rid of rows and columns for this guy - center phi boom 2 = 0
